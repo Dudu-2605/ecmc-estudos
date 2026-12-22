@@ -1,0 +1,87 @@
+name: Gerar APK Real do ECMC
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'api/icon.js'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Empacotar app com Capacitor
+        run: |
+          mkdir -p www
+          node -e '
+            const fs = require("fs");
+            let html = fs.readFileSync("index.html", "utf8");
+            html = html.replace(/fetch\("\/api\/gemini"/g, "fetch(\"https://ecmc-estudos-8v4l.vercel.app/api/gemini\"");
+            fs.writeFileSync("www/index.html", html);
+          '
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npx cap init "ECMC" "com.ecmc.estudos" --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Colocar logo do ECMC no APK
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const iconHandler = require("./api/icon.js");
+            let pngBuffer;
+            const fakeRes = {
+              setHeader: () => {},
+              status: () => ({ send: (buf) => { pngBuffer = buf; } })
+            };
+            iconHandler({ query: { size: "512" } }, fakeRes);
+            const resDir = "android/app/src/main/res";
+            const anydpi = path.join(resDir, "mipmap-anydpi-v26");
+            if (fs.existsSync(anydpi)) fs.rmSync(anydpi, { recursive: true, force: true });
+            for (const dir of fs.readdirSync(resDir)) {
+              if (dir.startsWith("mipmap-")) {
+                fs.writeFileSync(path.join(resDir, dir, "ic_launcher.png"), pngBuffer);
+                fs.writeFileSync(path.join(resDir, dir, "ic_launcher_round.png"), pngBuffer);
+              }
+            }
+          '
+
+      - name: Compilar ECMC.apk
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Preparar download direto
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ECMC.apk
+
+      - name: Publicar ECMC.apk em Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ecmc-v1.${{ github.run_number }}
+          name: ECMC App v1.${{ github.run_number }}
+          files: ECMC.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

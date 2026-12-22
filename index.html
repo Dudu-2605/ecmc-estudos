@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ECMC — Engenharia Civil, Mecânica &amp; Computacional</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #080d1a;
+      --bg-card: #111827;
+      --bg-elevated: #1a2336;
+      --border: #253149;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --civil: #f59e0b;
+      --mecanica: #38bdf8;
+      --comp: #a855f7;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 13, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, #f59e0b, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-text span { display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: -2px; }
+
+    .pill-status {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .course-grid { grid-template-columns: 1fr; } }
+
+    .course-btn {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .course-btn:hover { border-color: #475569; }
+    .course-btn.active[data-course="civil"] { border-color: var(--civil); background: rgba(245, 158, 11, 0.14); }
+    .course-btn.active[data-course="mecanica"] { border-color: var(--mecanica); background: rgba(56, 189, 248, 0.14); }
+    .course-btn.active[data-course="computacional"] { border-color: var(--comp); background: rgba(168, 85, 247, 0.14); }
+
+    .course-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .course-info strong { display: block; font-size: 0.94rem; }
+    .course-info small { font-size: 0.75rem; color: var(--text-muted); }
+
+    .search-box {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .subjects-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip:hover { color: var(--text); border-color: #475569; }
+    .chip.active { background: var(--accent); color: #06101e; border-color: var(--accent); }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .topic-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s;
+    }
+    .topic-item:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.07); }
+    .topic-item.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      font-weight: 700;
+    }
+    .topic-item small { display: block; color: var(--text-muted); font-size: 0.72rem; margin-top: 2px; font-weight: 400; }
+
+    .selected-banner {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    input[type="text"], select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    .action-buttons { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-learn { background: linear-gradient(135deg, #059669, #0284c7); color: white; flex: 1; min-width: 210px; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #6366f1); color: white; flex: 1; min-width: 210px; }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text); border: 1px solid var(--border); }
+
+    .workspace { display: none; flex-direction: column; gap: 16px; }
+    .workspace.visible { display: flex; }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .depth-stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 560px) { .depth-stepper { grid-template-columns: 1fr; } }
+
+    .depth-btn {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+    }
+    .depth-btn strong { display: block; font-size: 0.86rem; color: var(--text); }
+    .depth-btn span { font-size: 0.74rem; }
+    .depth-btn.active[data-depth="basico"] { border-color: var(--success); background: rgba(34, 197, 94, 0.14); }
+    .depth-btn.active[data-depth="intermediario"] { border-color: var(--mecanica); background: rgba(56, 189, 248, 0.14); }
+    .depth-btn.active[data-depth="avancado"] { border-color: var(--comp); background: rgba(168, 85, 247, 0.14); }
+
+    .rich-content { font-size: 0.94rem; color: #e2e8f0; }
+    .rich-content h3 {
+      font-size: 1.02rem;
+      color: var(--accent);
+      margin: 16px 0 8px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      padding-bottom: 4px;
+    }
+    .rich-content h4 { font-size: 0.95rem; color: #f8fafc; margin: 12px 0 6px; }
+    .rich-content p { margin-bottom: 10px; }
+    .rich-content ul, .rich-content ol { padding-left: 22px; margin-bottom: 10px; }
+    .rich-content li { margin-bottom: 4px; }
+    .rich-content code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+    }
+    .rich-content pre {
+      background: #050914;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .rich-content .katex-display { overflow-x: auto; padding: 6px 0; }
+
+    .lesson-footer-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .question-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+    .question-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+
+    .data-box {
+      background: rgba(2, 132, 199, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .quick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .quick-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .quick-btn:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding: 4px 2px;
+      margin-bottom: 12px;
+    }
+    .msg { padding: 12px 14px; border-radius: 12px; max-width: 92%; font-size: 0.92rem; }
+    .msg.user { align-self: flex-end; background: #1d4ed8; color: white; border-bottom-right-radius: 4px; }
+    .msg.ai { align-self: flex-start; background: var(--bg-elevated); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .msg-role { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; opacity: 0.75; margin-bottom: 4px; display: block; }
+
+    .chat-input-wrap { display: flex; gap: 8px; align-items: flex-end; }
+    .chat-input-wrap textarea { flex: 1; resize: none; min-height: 44px; max-height: 120px; }
+
+    .loader {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .history-list { display: flex; flex-direction: column; gap: 8px; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .history-item:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo ECMC">
+          <defs>
+            <linearGradient id="ecmcGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="50%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#0f172a" stroke="url(#ecmcGrad)" stroke-width="2.8"/>
+          <path d="M16 42 L32 16 L48 42" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 34 H43" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="33" r="6.5" stroke="#38bdf8" stroke-width="2.4" fill="#0f172a"/>
+          <path d="M32 23.5V26 M32 40V42.5 M22.5 33H25 M39 33H41.5 M25.5 26.5L27.2 28.2 M36.8 37.8L38.5 39.5 M38.5 26.5L36.8 28.2 M27.2 37.8L25.5 39.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="42" r="2.6" fill="#a855f7"/>
+          <circle cx="48" cy="42" r="2.6" fill="#a855f7"/>
+          <circle cx="32" cy="16" r="2.6" fill="#38bdf8"/>
+          <path d="M21 47 H43" stroke="#a855f7" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1>ECMC</h1>
+          <span>Engenharia Civil, Mecânica &amp; Computacional</span>
+        </div>
+      </div>
+
+      <div class="pill-status">
+        <span class="dot"></span>
+        <span>IA Pronta para Uso</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Curso -->
+    <section class="card">
+      <div class="section-title">1. Escolha seu Curso</div>
+      <div class="course-grid" id="courseGrid"></div>
+    </section>
+
+    <!-- 2. Matéria & Conteúdos Selecionáveis -->
+    <section class="card">
+      <div class="section-title">
+        <span>2. Escolha a Matéria e o Conteúdo</span>
+        <span id="selectedCourseBadge" style="color: var(--accent);"></span>
+      </div>
+
+      <input
+        type="text"
+        id="topicSearch"
+        class="search-box"
+        placeholder="🔍 Pesquisar assunto neste curso (ex: flambagem, rankine, dijkstra, concreto)..."
+        oninput="renderTopics()"
+      />
+
+      <div class="subjects-wrap" id="subjectsWrap"></div>
+      <div class="topics-grid" id="topicsGrid"></div>
+
+      <div class="selected-banner" id="selectedBanner"></div>
+
+      <div class="controls-row">
+        <input
+          type="text"
+          id="customTopic"
+          style="flex:1; min-width:200px;"
+          placeholder="Opcional: outro assunto fora da lista..."
+          oninput="updateSelectedBanner()"
+        />
+        <select id="difficultySelect" aria-label="Nível da questão">
+          <option value="Básico">Questão: Básica</option>
+          <option value="Intermediário" selected>Questão: Intermediária</option>
+          <option value="Avançado (estilo ENADE/Concurso)">Questão: Avançada / ENADE</option>
+        </select>
+
+        <div class="action-buttons">
+          <button class="btn btn-learn" id="btnStartLesson" onclick="startLesson('basico')">
+            📖 Estudar Conteúdo (Básico → Avançado)
+          </button>
+          <button class="btn btn-primary" id="btnGenerate" onclick="generateQuestion()">
+            ⚡ Montar Questão &amp; Resolver Junto
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Área de Estudo -->
+    <section class="workspace" id="workspace">
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="tabLesson" onclick="switchMode('lesson')">📖 Aula Teórica</button>
+        <button class="mode-tab" id="tabQuestion" onclick="switchMode('question')">⚡ Questão Prática</button>
+      </div>
+
+      <!-- MODO AULA -->
+      <div id="lessonView" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card">
+          <div class="question-meta" id="lessonMeta"></div>
+          <h2 class="question-title" id="lessonTopicTitle"></h2>
+
+          <div class="depth-stepper">
+            <button class="depth-btn active" data-depth="basico" onclick="startLesson('basico')">
+              <strong>🟢 1. Básico</strong>
+              <span>Intuição, conceitos e porquês</span>
+            </button>
+            <button class="depth-btn" data-depth="intermediario" onclick="startLesson('intermediario')">
+              <strong>🔵 2. Intermediário</strong>
+              <span>Equações, unidades e exemplo</span>
+            </button>
+            <button class="depth-btn" data-depth="avancado" onclick="startLesson('avancado')">
+              <strong>🟣 3. Avançado</strong>
+              <span>Rigor, casos limite e provas</span>
+            </button>
+          </div>
+
+          <div class="rich-content" id="lessonBody"></div>
+
+          <div class="lesson-footer-cta">
+            <button class="btn btn-secondary" id="btnNextDepth" onclick="advanceLessonDepth()">
+              ➡️ Avançar nível
+            </button>
+            <button class="btn btn-primary" onclick="practiceCurrentLessonTopic()">
+              ⚡ Praticar este assunto com questão
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">💬 Tire dúvidas sobre esta aula com o Professor IA</div>
+          <div class="quick-actions">
+            <button class="quick-btn" onclick="sendLessonQuick('Me explique esse conceito com uma analogia bem simples.')">🧠 Analogia simples</button>
+            <button class="quick-btn" onclick="sendLessonQuick('Mostre mais um exemplo numérico resolvido passo a passo.')">🔢 Outro exemplo</button>
+            <button class="quick-btn" onclick="sendLessonQuick('Quais são os erros e pegadinhas mais comuns em prova?')">⚠️ Erros comuns</button>
+          </div>
+          <div class="chat-box" id="lessonChatBox"></div>
+          <div class="chat-input-wrap">
+            <textarea
+              id="lessonChatInput"
+              rows="2"
+              placeholder="Pergunte qualquer dúvida sobre a aula acima..."
+              onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendLessonChat(); }"
+            ></textarea>
+            <button class="btn btn-learn" style="flex:0; min-width:90px;" id="btnSendLesson" onclick="sendLessonChat()">Enviar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODO QUESTÃO -->
+      <div id="questionView" style="display:none; flex-direction:column; gap:16px;">
+        <div class="card">
+          <div class="question-meta" id="questionMeta"></div>
+          <h2 class="question-title" id="questionTitle"></h2>
+          <div class="rich-content" id="questionBody"></div>
+          <div class="data-box rich-content" id="questionData" style="display:none;"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>Resolver Junto com o Professor IA</span>
+            <button class="chip" style="padding:4px 10px; font-size:0.74rem;" onclick="toggleFullSolution()">
+              👁️ Ver gabarito completo
+            </button>
+          </div>
+
+          <div class="quick-actions">
+            <button class="quick-btn" onclick="sendQuickPrompt('Me dê uma dica do primeiro passo para começar a resolver.')">💡 Dica do 1º passo</button>
+            <button class="quick-btn" onclick="sendQuickPrompt('Quais equações fundamentais devo usar aqui?')">📐 Fórmulas aplicáveis</button>
+            <button class="quick-btn" onclick="sendQuickPrompt('Resolva só o próximo passo comigo, sem dar a resposta final.')">🧭 Próximo passo</button>
+            <button class="quick-btn" onclick="sendQuickPrompt('Mostre a resolução completa passo a passo com todas as unidades.')">📝 Resolução completa</button>
+          </div>
+
+          <div class="chat-box" id="chatBox"></div>
+
+          <div class="chat-input-wrap">
+            <textarea
+              id="chatInput"
+              rows="2"
+              placeholder="Digite sua conta, dúvida ou resposta (ex: 'Achei 51 kN, está certo?')..."
+              onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendUserMessage(); }"
+            ></textarea>
+            <button class="btn btn-primary" style="flex:0; min-width:90px;" id="btnSend" onclick="sendUserMessage()">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Histórico -->
+    <section class="card" id="historyCard" style="display:none;">
+      <div class="section-title">
+        <span>Questões Recentes</span>
+        <button class="chip" style="padding:3px 9px; font-size:0.72rem;" onclick="clearHistory()">Limpar</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. ARMAZENAMENTO SEGURO (NUNCA TRAVA)
+    // =========================================================
+    const memStore = {};
+    function safeGet(k) { try { return localStorage.getItem(k); } catch { return memStore[k] || null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch { memStore[k] = v; } }
+    function safeRemove(k) { try { localStorage.removeItem(k); } catch { delete memStore[k]; } }
+
+    // =========================================================
+    // 2. CATÁLOGO COMPLETO COM +120 CONTEÚDOS CLICÁVEIS
+    // =========================================================
+    const CATALOG = {
+      civil: {
+        id: "civil",
+        name: "Engenharia Civil",
+        short: "Estruturas, Solos, Hidráulica & Obras",
+        icon: "🏗️",
+        subjects: [
+          {
+            id: "base_civil",
+            name: "Cálculo & Estática Básica",
+            topics: [
+              "Derivadas e integrais aplicadas a cargas e volumes",
+              "Equações diferenciais (EDOs) na linha elástica de vigas",
+              "Decomposição de forças, vetores e momentos",
+              "Equilíbrio de corpos rígidos e reações de apoio",
+              "Centroide e Momento de Inércia de seções compostas"
+            ]
+          },
+          {
+            id: "resmat",
+            name: "Resistência dos Materiais",
+            topics: [
+              "Tensão normal, cisalhamento e fator de segurança",
+              "Lei de Hooke, módulo de elasticidade e coeficiente de Poisson",
+              "Deformação axial e variações térmicas em barras",
+              "Diagramas de esforço cortante (V) e momento fletor (M)",
+              "Flexão pura e cálculo de tensões normais em vigas",
+              "Tensão de cisalhamento na flexão (Fórmula de Jourawski)",
+              "Torção em eixos circulares e ângulo de torção",
+              "Flambagem de colunas (Carga crítica de Euler)",
+              "Transformação de tensões e Círculo de Mohr"
+            ]
+          },
+          {
+            id: "estruturas",
+            name: "Análise Estrutural",
+            topics: [
+              "Classificação de estruturas (hipostática, isostática, hiperestática)",
+              "Treliças isostáticas (Método dos Nós e das Seções)",
+              "Pórticos isostáticos e quadros planos",
+              "Vigas Gerber (rótulas internas)",
+              "Linhas de influência para cargas móveis",
+              "Cálculo de flechas e deslocamentos (Princípio dos Trabalhos Virtuais)",
+              "Vigas hiperestáticas pelo Método das Forças",
+              "Método dos Deslocamentos e Rigidez Direta"
+            ]
+          },
+          {
+            id: "concreto_aco",
+            name: "Concreto Armado & Aço",
+            topics: [
+              "Estados Limites (ELU e ELS) e combinações de ações (NBR 6118)",
+              "Dimensionamento de vigas de concreto à flexão simples",
+              "Armadura dupla e vigas com seção T",
+              "Cisalhamento e cálculo de estribos em vigas",
+              "Lajes maciças e armaduras principais/secundárias",
+              "Pilares curtos e esbeltos (flexo-compressão)",
+              "Estruturas metálicas: tração, compressão e flambagem local",
+              "Ligações metálicas parafusadas e soldadas"
+            ]
+          },
+          {
+            id: "geotecnia",
+            name: "Solos & Fundações",
+            topics: [
+              "Índices físicos dos solos (umidade, vazios, porosidade, saturação)",
+              "Limites de Atterberg e classificação SUCS / HRB",
+              "Tensões totais, neutras e efetivas (Princípio de Terzaghi)",
+              "Permeabilidade, Lei de Darcy e rede de fluxo",
+              "Adensamento primário e cálculo de recalques em argilas",
+              "Resistência ao cisalhamento (Critério de Mohr-Coulomb)",
+              "Empuxos de terra (Rankine) e muros de arrimo",
+              "Fundações rasas: sapatas isoladas e capacidade de carga",
+              "Fundações profundas: estacas e atrito lateral"
+            ]
+          },
+          {
+            id: "hidraulica",
+            name: "Hidráulica & Saneamento",
+            topics: [
+              "Pressão hidrostática e empuxo em comportas",
+              "Equação de Bernoulli e linha piezométrica",
+              "Perda de carga distribuída (Darcy-Weisbach) e localizada",
+              "Fórmula de Hazen-Williams e dimensionamento de adutoras",
+              "Escoamento em canais abertos (Equação de Manning)",
+              "Energia específica e ressalto hidráulico",
+              "Curvas características de bombas, NPSH e cavitação",
+              "Hidrologia: Método Racional e drenagem urbana",
+              "Redes de abastecimento de água e esgotamento sanitário"
+            ]
+          },
+          {
+            id: "materiais_topo",
+            name: "Materiais, Topografia & Obras",
+            topics: [
+              "Dosagem de concreto, traço e curva de Abrams (relação a/c)",
+              "Granulometria de agregados e módulo de finura",
+              "Azimutes, rumos, deflexões e cálculo de coordenadas",
+              "Nivelamento geométrico e curvas de nível",
+              "Terraplenagem: cálculo de volumes de corte e aterro",
+              "Orçamento de obras, BDI e Cronograma PERT/CPM"
+            ]
+          }
+        ]
+      },
+
+      mecanica: {
+        id: "mecanica",
+        name: "Engenharia Mecânica",
+        short: "Termo, Fluidos, Dinâmica & Projetos",
+        icon: "⚙️",
+        subjects: [
+          {
+            id: "dinamica_mec",
+            name: "Estática & Dinâmica",
+            topics: [
+              "Equilíbrio de corpos rígidos em 3D e atrito seco",
+              "Cinemática de partículas (coordenadas normais/tangenciais)",
+              "Cinemática plana de corpos rígidos e centro instantâneo de rotação",
+              "Mecanismos de 4 barras e análise de velocidades/acelerações",
+              "Momento de inércia de massa e Teorema dos Eixos Paralelos",
+              "Cinética rotacional, trabalho-energia e impulso angular"
+            ]
+          },
+          {
+            id: "resmat_mec",
+            name: "Mecânica dos Sólidos & Falhas",
+            topics: [
+              "Estados planos de tensão e Círculo de Mohr",
+              "Vasos de pressão cilíndricos e esféricos de parede fina",
+              "Carregamentos combinados (torção + flexão + axial)",
+              "Critérios de falha estática: Tresca e von Mises",
+              "Concentração de tensões e fatores geométricos",
+              "Fadiga em metais: Limite de resistência e curvas S-N",
+              "Diagramas de Goodman, Gerber e Soderberg para vida infinita"
+            ]
+          },
+          {
+            id: "termo",
+            name: "Termodinâmica",
+            topics: [
+              "Propriedades de substâncias puras, tabelas de vapor e título",
+              "Equação de estado dos gases ideais e fator de compressibilidade",
+              "1ª Lei da Termodinâmica em sistemas fechados",
+              "1ª Lei em volumes de controle: turbinas, compressores, bocais e trocadores",
+              "2ª Lei da Termodinâmica, máquinas térmicas e Ciclo de Carnot",
+              "Entropia, princípio do aumento de entropia e eficiência isentrópica",
+              "Ciclo Rankine simples, com superaquecimento e reaquecimento",
+              "Ciclos Otto e Diesel (motores de combustão interna)",
+              "Ciclo Brayton (turbinas a gás e propulsão)",
+              "Ciclos de refrigeração por compressão de vapor e COP"
+            ]
+          },
+          {
+            id: "fluidos",
+            name: "Mecânica dos Fluidos",
+            topics: [
+              "Viscosidade, tensão de cisalhamento e fluidos newtonianos",
+              "Manometria e forças hidrostáticas em superfícies planas/curvas",
+              "Empuxo e estabilidade de corpos flutuantes",
+              "Equação da Continuidade e Equação de Bernoulli",
+              "Teorema de Transporte de Reynolds e Quantidade de Movimento em jatos",
+              "Escoamento laminar vs. turbulento e Número de Reynolds",
+              "Perda de carga em dutos (Diagrama de Moody e Colebrook)",
+              "Análise dimensional e Teorema Pi de Buckingham",
+              "Camada limite, arrasto e sustentação aerodinâmica"
+            ]
+          },
+          {
+            id: "transcal",
+            name: "Transferência de Calor",
+            topics: [
+              "Lei de Fourier e condução 1D em paredes compostas",
+              "Condução radial em cilindros e esferas (raio crítico de isolamento)",
+              "Aletas e eficiência de superfícies estendidas",
+              "Condução transiente e método da capacitância global (Número de Biot)",
+              "Convecção forçada externa e interna (Números de Nusselt e Prandtl)",
+              "Convecção natural em placas e cilindros",
+              "Radiação térmica, lei de Stefan-Boltzmann e fator de forma",
+              "Trocadores de calor: método LMTD e método ε-NTU"
+            ]
+          },
+          {
+            id: "vibracoes",
+            name: "Vibrações & Controle",
+            topics: [
+              "Vibrações livres não amortecidas (1 grau de liberdade)",
+              "Vibrações livres amortecidas (subcrítico, crítico e supercrítico)",
+              "Vibrações forçadas harmônicas e fenômeno da ressonância",
+              "Transmissibilidade e isolamento de vibrações em máquinas",
+              "Desbalanceamento rotativo e velocidade crítica de eixos",
+              "Sistemas de 2 graus de liberdade e frequências naturais"
+            ]
+          },
+          {
+            id: "elementos_fab",
+            name: "Elementos de Máquinas & Fabricação",
+            topics: [
+              "Projeto de eixos de transmissão sob flexo-torção",
+              "Engrenagens cilíndricas de dentes retos e trens de engrenagens",
+              "Seleção de rolamentos e cálculo de vida útil (L10)",
+              "Parafusos de fixação, pré-carga e molas helicoidais",
+              "Diagrama de equilíbrio Ferro-Carbono (austenita, perlita, martensita)",
+              "Tratamentos térmicos: têmpera, revenimento, recozimento",
+              "Usinagem: velocidade de corte, avanço, força e vida da ferramenta (Taylor)",
+              "Processos de conformação, fundição e soldagem"
+            ]
+          }
+        ]
+      },
+
+      computacional: {
+        id: "computacional",
+        name: "Engenharia Computacional",
+        short: "Algoritmos, Sistemas, Redes & IA",
+        icon: "💻",
+        subjects: [
+          {
+            id: "aed",
+            name: "Algoritmos & Estruturas de Dados",
+            topics: [
+              "Análise assintótica (Big-O, Ω, Θ) e comparação de funções",
+              "Recorrências e Teorema Mestre",
+              "Listas ligadas, pilhas, filas e complexidade amortizada",
+              "Algoritmos de ordenação: Merge Sort, Quicksort e Heapsort",
+              "Árvores Binárias de Busca e Balanceamento (AVL e Rubro-Negra)",
+              "Heaps binários e Filas de Prioridade",
+              "Tabelas Hash, funções de dispersão e tratamento de colisões",
+              "Grafos: BFS, DFS e ordenação topológica",
+              "Caminho mínimo (Dijkstra e Bellman-Ford) e Árvore Geradora Mínima",
+              "Programação Dinâmica e Algoritmos Gulosos"
+            ]
+          },
+          {
+            id: "arq_so",
+            name: "Arquitetura & Sist. Operacionais",
+            topics: [
+              "Representação binária, complemento de 2 e ponto flutuante IEEE 754",
+              "Conjunto de instruções (ISA RISC-V/MIPS) e modos de endereçamento",
+              "Pipeline de instruções e Hazards de dados, controle e estruturais",
+              "Memória Cache: mapeamento direto, associativo e taxa de acerto (hit/miss)",
+              "Memória virtual, paginação, tabela de páginas e TLB",
+              "Processos, Threads e troca de contexto",
+              "Escalonamento de CPU (FCFS, SJF, SRTF, Round-Robin)",
+              "Sincronização: Mutex, Semáforos e problemas clássicos",
+              "Deadlocks: condições de Coffman e algoritmo do Banqueiro"
+            ]
+          },
+          {
+            id: "digitais_controle",
+            name: "Sistemas Digitais & Controle",
+            topics: [
+              "Álgebra booleana e portas lógicas",
+              "Simplificação lógica com Mapas de Karnaugh",
+              "Circuitos combinacionais (mux, somadores) e Flip-Flops",
+              "Máquinas de Estados Finitos (Mealy e Moore)",
+              "Transformada de Laplace e Função de Transferência",
+              "Diagramas de blocos e redução de malhas fechadas",
+              "Resposta transitória de sistemas de 1ª e 2ª ordem",
+              "Estabilidade de sistemas (Critério de Routh-Hurwitz)",
+              "Controladores PID e erro em regime permanente"
+            ]
+          },
+          {
+            id: "redes",
+            name: "Redes & Segurança",
+            topics: [
+              "Modelo OSI e arquitetura TCP/IP em camadas",
+              "Endereçamento IPv4, máscaras de sub-rede e notação CIDR",
+              "Atraso de transmissão, propagação, fila e vazão (throughput)",
+              "Protocolos TCP vs. UDP e estabelecimento de conexão (3-way handshake)",
+              "Controle de congestionamento TCP (Slow Start e AIMD)",
+              "Protocolos de roteamento: Estado de Enlace (OSPF) e Vetor de Distância",
+              "DNS, HTTP/HTTPS e funcionamento do TLS",
+              "Criptografia simétrica (AES), assimétrica (RSA) e hashes"
+            ]
+          },
+          {
+            id: "numerico",
+            name: "Cálculo Numérico",
+            topics: [
+              "Erros de arredondamento, truncamento e condicionamento",
+              "Zeros de funções: Método da Bisseção e Falsa Posição",
+              "Zeros de funções: Newton-Raphson e Método das Secantes",
+              "Sistemas lineares diretos: Eliminação de Gauss e Fatoração LU",
+              "Sistemas lineares iterativos: Jacobi e Gauss-Seidel",
+              "Interpolação polinomial (Lagrange e Newton)",
+              "Ajuste de curvas pelo Método dos Mínimos Quadrados",
+              "Integração numérica: Regra dos Trapézios e Regra de Simpson",
+              "Solução numérica de EDOs: Euler e Runge-Kutta de 4ª ordem"
+            ]
+          },
+          {
+            id: "bd_ia",
+            name: "Banco de Dados, Software & IA",
+            topics: [
+              "Modelagem Entidade-Relacionamento (ER) e Normalização (1FN, 2FN, 3FN)",
+              "Consultas SQL avançadas (JOINs, GROUP BY e subconsultas)",
+              "Índices B-Tree e otimização de consultas",
+              "Transações ACID e controle de concorrência",
+              "Padrões de Projeto (Singleton, Factory, Observer, Strategy)",
+              "Regressão Linear, Regressão Logística e Gradiente Descendente",
+              "Métricas de avaliação em ML (Acurácia, Precisão, Recall, F1, AUC)",
+              "Redes Neurais Artificiais e algoritmo Backpropagation"
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================
+    // 3. ESTADO GLOBAL
+    // =========================================================
+    let state = {
+      course: "civil",
+      subjectId: CATALOG.civil.subjects[0].id,
+      topic: CATALOG.civil.subjects[0].topics[0],
+      activeMode: "lesson",
+      lessonDepth: "basico",
+      lessonCache: {},
+      lessonTopicActive: "",
+      lessonChatHistory: [],
+      currentQuestion: null,
+      chatHistory: []
+    };
+
+    function init() {
+      renderCourses();
+      renderSubjects();
+      renderTopics();
+      renderHistory();
+    }
+
+    function getSelectedTopic() {
+      const custom = document.getElementById("customTopic").value.trim();
+      return custom || state.topic;
+    }
+
+    function getSelectedSubjectName() {
+      const courseObj = CATALOG[state.course];
+      if (state.subjectId === "__ALL__") return "Todos os conteúdos";
+      const sub = courseObj.subjects.find(s => s.id === state.subjectId);
+      return sub ? sub.name : courseObj.subjects[0].name;
+    }
+
+    function updateSelectedBanner() {
+      const banner = document.getElementById("selectedBanner");
+      const courseName = CATALOG[state.course].name;
+      const topic = getSelectedTopic();
+      banner.innerHTML = `<strong>Selecionado:</strong> ${escapeHtml(courseName)} → <em>${escapeHtml(topic)}</em>`;
+    }
+
+    // =========================================================
+    // 4. RENDERIZAÇÃO DE CURSOS, MATÉRIAS E TÓPICOS
+    // =========================================================
+    function renderCourses() {
+      const grid = document.getElementById("courseGrid");
+      grid.innerHTML = "";
+      Object.values(CATALOG).forEach(course => {
+        const btn = document.createElement("button");
+        btn.className = "course-btn" + (state.course === course.id ? " active" : "");
+        btn.dataset.course = course.id;
+        btn.innerHTML = `
+          <div class="course-icon">${course.icon}</div>
+          <div class="course-info">
+            <strong>${course.name}</strong>
+            <small>${course.short}</small>
+          </div>
+        `;
+        btn.onclick = () => {
+          state.course = course.id;
+          state.subjectId = course.subjects[0].id;
+          state.topic = course.subjects[0].topics[0];
+          document.getElementById("topicSearch").value = "";
+          document.getElementById("customTopic").value = "";
+          renderCourses();
+          renderSubjects();
+          renderTopics();
+        };
+        grid.appendChild(btn);
+      });
+      document.getElementById("selectedCourseBadge").textContent = CATALOG[state.course].name;
+    }
+
+    function renderSubjects() {
+      const wrap = document.getElementById("subjectsWrap");
+      wrap.innerHTML = "";
+
+      const allChip = document.createElement("button");
+      allChip.className = "chip" + (state.subjectId === "__ALL__" ? " active" : "");
+      allChip.textContent = "📚 Ver Todos";
+      allChip.onclick = () => {
+        state.subjectId = "__ALL__";
+        renderSubjects();
+        renderTopics();
+      };
+      wrap.appendChild(allChip);
+
+      CATALOG[state.course].subjects.forEach(sub => {
+        const chip = document.createElement("button");
+        chip.className = "chip" + (state.subjectId === sub.id ? " active" : "");
+        chip.textContent = sub.name;
+        chip.onclick = () => {
+          state.subjectId = sub.id;
+          state.topic = sub.topics[0];
+          document.getElementById("topicSearch").value = "";
+          renderSubjects();
+          renderTopics();
+        };
+        wrap.appendChild(chip);
+      });
+    }
+
+    function renderTopics() {
+      const grid = document.getElementById("topicsGrid");
+      grid.innerHTML = "";
+      const query = document.getElementById("topicSearch").value.trim().toLowerCase();
+      const subjects = CATALOG[state.course].subjects;
+
+      let list = [];
+      if (query || state.subjectId === "__ALL__") {
+        subjects.forEach(sub => {
+          sub.topics.forEach(t => {
+            if (!query || t.toLowerCase().includes(query) || sub.name.toLowerCase().includes(query)) {
+              list.push({ topic: t, subjectName: sub.name });
+            }
+          });
+        });
+      } else {
+        const sub = subjects.find(s => s.id === state.subjectId) || subjects[0];
+        list = sub.topics.map(t => ({ topic: t, subjectName: sub.name }));
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="color:var(--text-muted); font-size:0.85rem; padding:8px;">Nenhum tópico encontrado com "${escapeHtml(query)}". Você pode digitá-lo no campo abaixo!</div>`;
+      } else {
+        list.forEach(item => {
+          const btn = document.createElement("button");
+          btn.className = "topic-item" + (state.topic === item.topic ? " active" : "");
+          btn.innerHTML = `${escapeHtml(item.topic)}<small>${escapeHtml(item.subjectName)}</small>`;
+          btn.onclick = () => {
+            state.topic = item.topic;
+            document.getElementById("customTopic").value = "";
+            renderTopics();
+          };
+          grid.appendChild(btn);
+        });
+      }
+      updateSelectedBanner();
+    }
+
+    // =========================================================
+    // 5. FORMATAÇÃO SEGURA + LATEX
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatRichText(text) {
+      if (!text) return "";
+      const mathPlaceholders = [];
+      let protectedText = String(text).replace(/\$\$[\s\S]*?\$\$|\$[^\n$]+?\$/g, match => {
+        const id = `@@MATH_${mathPlaceholders.length}@@`;
+        mathPlaceholders.push(escapeHtml(match));
+        return id;
+      });
+
+      let safe = escapeHtml(protectedText);
+      safe = safe.replace(/```(\w*)\n([\s\S]*?)```/g, (_, __, code) => `<pre><code>${code}</code></pre>`);
+      safe = safe.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+      safe = safe.replace(/^####\s+(.+)$/gm, "<h4>$1</h4>");
+      safe = safe.replace(/^#{2,3}\s+(.+)$/gm, "<h3>$1</h3>");
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+
+      const lines = safe.split("\n");
+      let html = "";
+      let inUl = false;
+      let inOl = false;
+
+      for (let line of lines) {
+        const ulMatch = line.match(/^\s*[-•*]\s+(.+)$/);
+        const olMatch = line.match(/^\s*\d+\.\s+(.+)$/);
+
+        if (ulMatch) {
+          if (inOl) { html += "</ol>"; inOl = false; }
+          if (!inUl) { html += "<ul>"; inUl = true; }
+          html += `<li>${ulMatch[1]}</li>`;
+        } else if (olMatch) {
+          if (inUl) { html += "</ul>"; inUl = false; }
+          if (!inOl) { html += "<ol>"; inOl = true; }
+          html += `<li>${olMatch[1]}</li>`;
+        } else {
+          if (inUl) { html += "</ul>"; inUl = false; }
+          if (inOl) { html += "</ol>"; inOl = false; }
+          if (line.trim().startsWith("<h") || line.trim().startsWith("<pre")) {
+            html += line;
+          } else if (line.trim() !== "") {
+            html += `<p>${line}</p>`;
+          }
+        }
+      }
+      if (inUl) html += "</ul>";
+      if (inOl) html += "</ol>";
+
+      mathPlaceholders.forEach((m, i) => {
+        html = html.replace(`@@MATH_${i}@@`, m);
+      });
+      return html;
+    }
+
+    function renderMath(el) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // =========================================================
+    // 6. CHAMADA AO BACKEND SEGURO (/api/gemini)
+    // =========================================================
+    async function callBackendGemini(contents, systemInstruction, expectJson = false) {
+      if (window.location.protocol === "file:" || window.location.protocol === "content:") {
+        throw new Error("Você abriu o arquivo direto do aparelho. Para a IA funcionar sem chave, abra pelo seu link publicado na Vercel!");
+      }
+
+      const res = await fetch("/api/gemini", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents, systemInstruction, expectJson })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `Erro no servidor (${res.status})`);
+      }
+      return data.text;
+    }
+
+    function switchMode(mode) {
+      state.activeMode = mode;
+      document.getElementById("tabLesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("tabQuestion").classList.toggle("active", mode === "question");
+      document.getElementById("lessonView").style.display = mode === "lesson" ? "flex" : "none";
+      document.getElementById("questionView").style.display = mode === "question" ? "flex" : "none";
+    }
+
+    // =========================================================
+    // 7. MODO AULA (BÁSICO → AVANÇADO)
+    // =========================================================
+    async function startLesson(depth = "basico") {
+      const chosenTopic = getSelectedTopic();
+      const courseObj = CATALOG[state.course];
+      const subjectName = getSelectedSubjectName();
+
+      state.lessonDepth = depth;
+      state.lessonTopicActive = chosenTopic;
+
+      document.querySelectorAll(".depth-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.depth === depth);
+      });
+
+      const nextBtn = document.getElementById("btnNextDepth");
+      if (depth === "basico") {
+        nextBtn.style.display = "inline-flex";
+        nextBtn.textContent = "➡️ Avançar para 2. Intermediário";
+      } else if (depth === "intermediario") {
+        nextBtn.style.display = "inline-flex";
+        nextBtn.textContent = "➡️ Avançar para 3. Avançado";
+      } else {
+        nextBtn.style.display = "none";
+      }
+
+      document.getElementById("workspace").classList.add("visible");
+      switchMode("lesson");
+
+      const depthLabels = {
+        basico: "Nível 1: Básico (Intuição)",
+        intermediario: "Nível 2: Intermediário (Teoria & Exemplo)",
+        avancado: "Nível 3: Avançado (Aprofundamento)"
+      };
+
+      document.getElementById("lessonMeta").innerHTML = `
+        <span class="badge">${escapeHtml(courseObj.name)}</span>
+        <span class="badge">${escapeHtml(subjectName)}</span>
+        <span class="badge">${depthLabels[depth]}</span>
+      `;
+      document.getElementById("lessonTopicTitle").textContent = chosenTopic;
+
+      const cacheKey = `${state.course}|${chosenTopic}|${depth}`;
+      const bodyEl = document.getElementById("lessonBody");
+
+      if (state.lessonCache[cacheKey]) {
+        bodyEl.innerHTML = formatRichText(state.lessonCache[cacheKey]);
+        renderMath(bodyEl);
+        document.getElementById("workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      const btn = document.getElementById("btnStartLesson");
+      btn.disabled = true;
+      bodyEl.innerHTML = `<p><span class="loader"></span> Preparando aula de nível <strong>${depth}</strong> sobre <em>${escapeHtml(chosenTopic)}</em>...</p>`;
+      document.getElementById("workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+
+      try {
+        const depthInstructions = {
+          basico: `NÍVEL 1 — BÁSICO (Intuição e Fundamentos):
+- Explique o conceito do zero com linguagem clara, física/lógica e uma analogia prática da engenharia.
+- Mostre para que serve na vida real e defina os termos essenciais sem matemática pesada ainda.`,
+          intermediario: `NÍVEL 2 — INTERMEDIÁRIO (Formalismo, Equações e Exemplo):
+- Apresente as equações fundamentais em LaTeX ($...$ e $$...$$), explique cada variável e suas unidades no SI.
+- Liste hipóteses/condições de validade e inclua 1 exemplo numérico completo resolvido passo a passo.`,
+          avancado: `NÍVEL 3 — AVANÇADO (Aprofundamento e Visão Crítica):
+- Aprofunde com casos especiais, limitações do modelo clássico, normas técnicas ou teoremas avançados.
+- Mostre armadilhas típicas de provas universitárias, ENADE, POSCOMP ou concursos.`
+        };
+
+        const sys = `Você é um professor titular de Engenharia (${courseObj.name}) didático e rigoroso.
+Estruture a aula com títulos usando ### e listas claras. Use LaTeX ($...$ ou $$...$$) para equações.`;
+
+        const prompt = `Crie uma aula completa em português do Brasil sobre:
+- Curso: ${courseObj.name}
+- Matéria: ${subjectName}
+- Conteúdo: ${chosenTopic}
+
+Diretriz obrigatória:
+${depthInstructions[depth]}`;
+
+        const lessonText = await callBackendGemini([{ role: "user", parts: [{ text: prompt }] }], sys, false);
+        state.lessonCache[cacheKey] = lessonText;
+        bodyEl.innerHTML = formatRichText(lessonText);
+        renderMath(bodyEl);
+
+        if (state.lessonChatHistory.length === 0 || state.lessonChatHistory[0]._topic !== chosenTopic) {
+          state.lessonChatHistory = [{
+            role: "model",
+            _topic: chosenTopic,
+            text: `Aula de **${chosenTopic}** carregada! Se tiver qualquer dúvida sobre algum conceito ou equação, pergunte aqui embaixo.`
+          }];
+          renderLessonChat();
+        }
+      } catch (err) {
+        bodyEl.innerHTML = `<p style="color:#fca5a5;">⚠️ ${escapeHtml(err.message)}</p>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function advanceLessonDepth() {
+      if (state.lessonDepth === "basico") startLesson("intermediario");
+      else if (state.lessonDepth === "intermediario") startLesson("avancado");
+    }
+
+    function practiceCurrentLessonTopic() {
+      if (state.lessonTopicActive) {
+        const diffMap = {
+          basico: "Básico",
+          intermediario: "Intermediário",
+          avancado: "Avançado (estilo ENADE/Concurso)"
+        };
+        document.getElementById("difficultySelect").value = diffMap[state.lessonDepth] || "Intermediário";
+      }
+      generateQuestion();
+    }
+
+    function renderLessonChat() {
+      const box = document.getElementById("lessonChatBox");
+      box.innerHTML = "";
+      state.lessonChatHistory.forEach(msg => {
+        const div = document.createElement("div");
+        div.className = "msg " + (msg.role === "user" ? "user" : "ai");
+        div.innerHTML = `
+          <span class="msg-role">${msg.role === "user" ? "Você" : "Professor ECMC"}</span>
+          <div class="rich-content">${formatRichText(msg.text)}</div>
+        `;
+        renderMath(div);
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendLessonQuick(text) {
+      document.getElementById("lessonChatInput").value = text;
+      sendLessonChat();
+    }
+
+    async function sendLessonChat() {
+      const input = document.getElementById("lessonChatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = "";
+      state.lessonChatHistory.push({ role: "user", text });
+      renderLessonChat();
+
+      const btn = document.getElementById("btnSendLesson");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="loader"></span>`;
+
+      try {
+        const cacheKey = `${state.course}|${state.lessonTopicActive}|${state.lessonDepth}`;
+        const lessonContent = state.lessonCache[cacheKey] || "";
+        const sys = `Você é o Professor ECMC tirando dúvidas sobre a aula de "${state.lessonTopicActive}" (${CATALOG[state.course].name}, nível ${state.lessonDepth}).
+Seja claro, didático e use LaTeX ($...$ / $$...$$).
+Resumo da aula que o aluno está lendo:
+${lessonContent.slice(0, 3500)}`;
+
+        const contents = state.lessonChatHistory.map(m => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [{ text: m.text }]
+        }));
+
+        const reply = await callBackendGemini(contents, sys, false);
+        state.lessonChatHistory.push({ role: "model", text: reply });
+        renderLessonChat();
+      } catch (err) {
+        state.lessonChatHistory.push({ role: "model", text: `⚠️ Erro: ${err.message}` });
+        renderLessonChat();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar";
+      }
+    }
+
+    // =========================================================
+    // 8. MODO QUESTÃO & RESOLUÇÃO CONJUNTA
+    // =========================================================
+    async function generateQuestion() {
+      const chosenTopic = getSelectedTopic();
+      const difficulty = document.getElementById("difficultySelect").value;
+      const courseObj = CATALOG[state.course];
+      const subjectName = getSelectedSubjectName();
+
+      const btn = document.getElementById("btnGenerate");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="loader"></span> Montando questão...`;
+
+      try {
+        const sys = `Você é um professor universitário de Engenharia (${courseObj.name}). Gere problemas realistas com dados numéricos consistentes e unidades SI. Use LaTeX entre $...$ ou $$...$$. Responda EXCLUSIVAMENTE em JSON válido:
+{
+  "title": "Título curto do problema",
+  "statement": "Enunciado completo com itens a, b...",
+  "data": "Lista resumida de dados fornecidos",
+  "solution": "Resolução completa passo a passo"
+}`;
+
+        const prompt = `Crie uma questão INÉDITA em português do Brasil:
+- Curso: ${courseObj.name}
+- Matéria: ${subjectName}
+- Conteúdo: ${chosenTopic}
+- Dificuldade: ${difficulty}
+Garanta que todos os cálculos da resolução estejam numericamente exatos.`;
+
+        const raw = await callBackendGemini([{ role: "user", parts: [{ text: prompt }] }], sys, true);
+        const cleaned = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const parsed = JSON.parse(cleaned);
+
+        state.currentQuestion = {
+          title: parsed.title || chosenTopic,
+          course: courseObj.name,
+          subject: subjectName,
+          topic: chosenTopic,
+          difficulty,
+          statement: parsed.statement,
+          data: parsed.data || "",
+          solution: parsed.solution || ""
+        };
+
+        state.chatHistory = [{
+          role: "model",
+          text: `Questão pronta sobre **${chosenTopic}**! Leia o enunciado com calma.\n\nQuer tentar o 1º passo e me mandar o que pensou, ou prefere pedir uma dica? Vamos resolver juntos!`
+        }];
+
+        saveToHistory(state.currentQuestion);
+        renderQuestionWorkspace();
+      } catch (err) {
+        alert("Não foi possível montar a questão: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `⚡ Montar Questão &amp; Resolver Junto`;
+      }
+    }
+
+    function renderQuestionWorkspace() {
+      const q = state.currentQuestion;
+      if (!q) return;
+
+      document.getElementById("workspace").classList.add("visible");
+      switchMode("question");
+
+      document.getElementById("questionMeta").innerHTML = `
+        <span class="badge">${escapeHtml(q.course)}</span>
+        <span class="badge">${escapeHtml(q.subject)}</span>
+        <span class="badge">${escapeHtml(q.difficulty)}</span>
+      `;
+      document.getElementById("questionTitle").textContent = q.title;
+
+      const bodyEl = document.getElementById("questionBody");
+      bodyEl.innerHTML = formatRichText(q.statement);
+      renderMath(bodyEl);
+
+      const dataEl = document.getElementById("questionData");
+      if (q.data) {
+        dataEl.style.display = "block";
+        dataEl.innerHTML = `<strong>Dados fornecidos:</strong><br>` + formatRichText(q.data);
+        renderMath(dataEl);
+      } else {
+        dataEl.style.display = "none";
+      }
+
+      renderChat();
+      document.getElementById("workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderChat() {
+      const box = document.getElementById("chatBox");
+      box.innerHTML = "";
+      state.chatHistory.forEach(msg => {
+        const div = document.createElement("div");
+        div.className = "msg " + (msg.role === "user" ? "user" : "ai");
+        div.innerHTML = `
+          <span class="msg-role">${msg.role === "user" ? "Você" : "Professor ECMC"}</span>
+          <div class="rich-content">${formatRichText(msg.text)}</div>
+        `;
+        renderMath(div);
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById("chatInput").value = text;
+      sendUserMessage();
+    }
+
+    function toggleFullSolution() {
+      if (!state.currentQuestion) return;
+      state.chatHistory.push({
+        role: "model",
+        text: "Aqui está o **gabarito comentado completo**:\n\n" + state.currentQuestion.solution
+      });
+      renderChat();
+    }
+
+    async function sendUserMessage() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text || !state.currentQuestion) return;
+
+      input.value = "";
+      state.chatHistory.push({ role: "user", text });
+      renderChat();
+
+      const btn = document.getElementById("btnSend");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="loader"></span>`;
+
+      try {
+        const q = state.currentQuestion;
+        const sys = `Você é o Professor ECMC, tutor de Engenharia (${q.course} - ${q.subject}).
+RESOLVA A QUESTÃO JUNTO COM O ALUNO:
+1. Nunca entregue a resposta final de uma vez, a menos que o aluno peça explicitamente "resolução completa" ou "gabarito".
+2. Se o aluno mandar cálculos, confira fórmula, sinais e unidades passo a passo.
+3. Dê dicas graduais (um passo por vez) e termine incentivando o próximo passo.
+4. Use LaTeX ($...$ ou $$...$$).
+
+Questão: ${q.title}
+Enunciado: ${q.statement}
+Dados: ${q.data}
+Gabarito de referência: ${q.solution}`;
+
+        const contents = state.chatHistory.map(m => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [{ text: m.text }]
+        }));
+
+        const reply = await callBackendGemini(contents, sys, false);
+        state.chatHistory.push({ role: "model", text: reply });
+        renderChat();
+      } catch (err) {
+        state.chatHistory.push({ role: "model", text: `⚠️ Erro: ${err.message}` });
+        renderChat();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar";
+      }
+    }
+
+    // =========================================================
+    // 9. HISTÓRICO
+    // =========================================================
+    function saveToHistory(q) {
+      const list = JSON.parse(safeGet("ecmc_history") || "[]");
+      list.unshift({ ...q, savedAt: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) });
+      safeSet("ecmc_history", JSON.stringify(list.slice(0, 10)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = JSON.parse(safeGet("ecmc_history") || "[]");
+      const card = document.getElementById("historyCard");
+      const el = document.getElementById("historyList");
+      if (!list.length) { card.style.display = "none"; return; }
+      card.style.display = "block";
+      el.innerHTML = "";
+      list.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(item.title)}</strong>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(item.course)} • ${escapeHtml(item.subject)}</div>
+          </div>
+          <span style="font-size:0.75rem; color:var(--accent);">${escapeHtml(item.savedAt || "")}</span>
+        `;
+        row.onclick = () => {
+          state.currentQuestion = item;
+          state.chatHistory = [{ role: "model", text: `Reabri a questão **${item.title}**. De onde quer continuar?` }];
+          renderQuestionWorkspace();
+        };
+        el.appendChild(row);
+      });
+    }
+
+    function clearHistory() {
+      safeRemove("ecmc_history");
+      renderHistory();
+    }
+
+    init();
+  </script>
+</body>
+</html>
